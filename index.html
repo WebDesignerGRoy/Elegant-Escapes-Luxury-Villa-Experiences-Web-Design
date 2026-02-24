@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Escapes | Luxury Villa Experiences</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        // Palette 1: Classic Navy & Gold
+                        navy: {
+                            50: '#f8f9fa',
+                            100: '#e9ecef',
+                            800: '#1e3a5f',
+                            900: '#0f172a',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c5a028',
+                            600: '#b8941f',
+                        },
+                        // Palette 2: Sage & Ivory (toggleable)
+                        sage: {
+                            50: '#f6f7f4',
+                            100: '#e8ebe4',
+                            800: '#5c6b57',
+                            900: '#3d4a38',
+                        },
+                        cream: {
+                            50: '#faf9f6',
+                            100: '#f5f2eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for elegant touches */
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Page transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gallery grid */
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        .palette-navy .nav-link::after { background-color: #d4af37; }
+        .palette-sage .nav-link::after { background-color: #5c6b57; }
+
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-gray-800 antialiased" id="body">
+
+    <!-- Palette Switcher (for demo purposes) -->
+    <div class="fixed bottom-6 right-6 z-50 bg-white shadow-2xl rounded-lg p-4 border border-gray-200 max-w-xs">
+        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Color Palette Options</p>
+        <div class="space-y-2">
+            <button onclick="setPalette('navy')" class="w-full flex items-center gap-3 p-2 rounded hover:bg-gray-50 transition-colors text-left">
+                <div class="w-8 h-8 rounded-full bg-navy-900 border-2 border-gold-400"></div>
+                <div>
+                    <p class="text-sm font-medium text-gray-900">Classic Navy & Gold</p>
+                    <p class="text-xs text-gray-500">Timeless sophistication</p>
+                </div>
+            </button>
+            <button onclick="setPalette('sage')" class="w-full flex items-center gap-3 p-2 rounded hover:bg-gray-50 transition-colors text-left">
+                <div class="w-8 h-8 rounded-full bg-sage-800 border-2 border-sage-100"></div>
+                <div>
+                    <p class="text-sm font-medium text-gray-900">Sage & Ivory</p>
+                    <p class="text-xs text-gray-500">Organic elegance</p>
+                </div>
+            </button>
+        </div>
+        <p class="text-[10px] text-gray-400 mt-2 italic">Click to preview. Selection will be remembered.</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Placeholder -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="flex flex-col items-center">
+                        <div id="logo-text" class="serif text-2xl font-semibold tracking-wider text-navy-900">ELEGANT ESCAPES</div>
+                        <div class="text-[10px] uppercase tracking-[0.3em] text-gray-500 mt-1">Luxury Villa Rentals</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigateTo('home')" class="nav-link text-sm uppercase tracking-widest text-gray-700 hover:text-navy-900 transition-colors">Home</button>
+                    <button onclick="navigateTo('excursions')" class="nav-link text-sm uppercase tracking-widest text-gray-700 hover:text-navy-900 transition-colors">Excursions & Experiences</button>
+                    <button onclick="navigateTo('weddings')" class="nav-link text-sm uppercase tracking-widest text-gray-700 hover:text-navy-900 transition-colors">Weddings</button>
+                    <button onclick="navigateTo('book')" class="nav-link text-sm uppercase tracking-widest text-gray-700 hover:text-navy-900 transition-colors">Book Now</button>
+                    <button onclick="navigateTo('contact')" class="nav-link text-sm uppercase tracking-widest text-gray-700 hover:text-navy-900 transition-colors">Contact Us</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-navy-900 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <button onclick="navigateTo('home')" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50">Home</button>
+                <button onclick="navigateTo('excursions')" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50">Excursions & Experiences</button>
+                <button onclick="navigateTo('weddings')" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50">Weddings</button>
+                <button onclick="navigateTo('book')" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50">Book Now</button>
+                <button onclick="navigateTo('contact')" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50">Contact Us</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active pt-20">
+        <!-- Hero Section -->
+        <div class="relative h-[85vh] overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=2000&q=80" alt="Luxury Villa" class="w-full h-full object-cover">
+                <div class="hero-overlay absolute inset-0"></div>
+            </div>
+            <div class="relative z-10 h-full flex flex-col justify-center items-center text-center text-white px-4">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-light italic mb-6 text-shadow">Where Luxury Meets<br/>Serenity</h1>
+                <p class="text-lg md:text-xl font-light tracking-widest uppercase mb-10 max-w-2xl">Exclusive villa experiences curated for the discerning traveler</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="navigateTo('book')" class="px-8 py-4 bg-gold-500 hover:bg-gold-600 text-white uppercase tracking-widest text-sm transition-all duration-300 hover:shadow-lg">Check Availability</button>
+                    <button onclick="navigateTo('excursions')" class="px-8 py-4 border border-white hover:bg-white hover:text-navy-900 text-white uppercase tracking-widest text-sm transition-all duration-300">Explore Experiences</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Engine Widget -->
+        <div class="relative -mt-20 z-20 max-w-6xl mx-auto px-4">
+            <div class="bg-white shadow-2xl rounded-lg p-8 border border-gray-100">
+                <div class="text-center mb-6">
+                    <h3 class="serif text-2xl text-gray-800 mb-2">Begin Your Journey</h3>
+                    <p class="text-sm text-gray-500">Recommended: Amelia Booking or WooCommerce Bookings integration</p>
+                </div>
+                <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Check In</label>
+                        <input type="date" class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Check Out</label>
+                        <input type="date" class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Guests</label>
+                        <select class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-white">
+                            <option>2 Guests</option>
+                            <option>4 Guests</option>
+                            <option>6 Guests</option>
+                            <option>8+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="button" onclick="navigateTo('book')" class="w-full py-3 bg-navy-900 text-white uppercase tracking-widest text-sm hover:bg-navy-800 transition-colors rounded">
+                            Search Availability
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Introduction -->
+        <div class="max-w-4xl mx-auto py-20 px-4 text-center">
+            <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Welcome</span>
+            <h2 class="serif text-4xl md:text-5xl text-navy-900 mt-4 mb-6">An Unparalleled Retreat</h2>
+            <p class="text-gray-600 leading-relaxed text-lg font-light">
+                Nestled in pristine landscapes, our exclusive villa offers a sanctuary of sophistication and comfort. 
+                Whether you seek a romantic getaway, a family celebration, or simply a moment of peace away from the ordinary, 
+                every detail has been thoughtfully curated to exceed your expectations.
+            </p>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="bg-gray-50 py-20">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="serif text-4xl text-navy-900 mb-4">The Gallery</h2>
+                    <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="gallery-item hover-lift cursor-pointer" onclick="openLightbox(0)">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="Villa Exterior" class="w-full h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="gallery-item hover-lift cursor-pointer" onclick="openLightbox(1)">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Infinity Pool" class="w-full h-96 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="gallery-item hover-lift cursor-pointer" onclick="openLightbox(2)">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Interior Living" class="w-full h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="gallery-item hover-lift cursor-pointer md:col-span-2" onclick="openLightbox(3)">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Bedroom Suite" class="w-full h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="gallery-item hover-lift cursor-pointer" onclick="openLightbox(4)">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Dining Area" class="w-full h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <button class="px-8 py-3 border-2 border-navy-900 text-navy-900 uppercase tracking-widest text-xs hover:bg-navy-900 hover:text-white transition-all duration-300">View All Photos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add-ons Section -->
+        <div class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Enhance Your Stay</span>
+                    <h2 class="serif text-4xl text-navy-900 mt-4">Bespoke Add-ons</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Private Chef -->
+                    <div class="group cursor-pointer">
+                        <div class="overflow-hidden rounded-lg mb-6">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Private Chef" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Private Chef Experience</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">Indulge in culinary excellence with our executive chef preparing bespoke menus using locally-sourced ingredients, served in the privacy of your villa.</p>
+                        <button class="text-gold-500 uppercase tracking-widest text-xs font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Refrigerator Stocking -->
+                    <div class="group cursor-pointer">
+                        <div class="overflow-hidden rounded-lg mb-6">
+                            <img src="https://images.unsplash.com/photo-1584473457406-6240486418e9?auto=format&fit=crop&w=800&q=80" alt="Stocked Kitchen" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Refrigerator Stocking</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">Arrive to a fully stocked kitchen tailored to your preferences. From artisanal cheeses to vintage champagnes, we ensure your favorites await.</p>
+                        <button class="text-gold-500 uppercase tracking-widest text-xs font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Property Refresh -->
+                    <div class="group cursor-pointer">
+                        <div class="overflow-hidden rounded-lg mb-6">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Property Refresh" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Daily Property Refresh</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">Our discreet housekeeping team provides daily tidying, fresh linens, and turndown service to maintain the pristine luxury of your retreat.</p>
+                        <button class="text-gold-500 uppercase tracking-widest text-xs font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="bg-navy-900 text-white py-20">
+            <div class="max-w-5xl mx-auto px-4 text-center">
+                <i data-lucide="quote" class="w-12 h-12 text-gold-400 mx-auto mb-8 opacity-50"></i>
+                <div id="testimonial-container" class="min-h-[200px] flex items-center justify-center">
+                    <div class="testimonial-slide active">
+                        <p class="serif text-2xl md:text-4xl font-light italic mb-8 leading-relaxed">"An absolutely magical experience. The attention to detail, from the welcome champagne to the perfectly curated excursions, made our anniversary unforgettable."</p>
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-600 flex items-center justify-center text-gold-400 font-serif text-xl">S</div>
+                            <div class="text-left">
+                                <p class="font-semibold tracking-wide">Sarah & Michael Chen</p>
+                                <p class="text-sm text-gray-400 uppercase tracking-wider">New York, NY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-2 mt-8">
+                    <button onclick="rotateTestimonial()" class="w-2 h-2 rounded-full bg-gold-400"></button>
+                    <button onclick="rotateTestimonial()" class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60"></button>
+                    <button onclick="rotateTestimonial()" class="w-2 h-2 rounded-full bg-white/30 hover:bg-white/60"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Prompt -->
+        <div class="py-20 bg-cream-50">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="serif text-4xl text-navy-900 mb-6">Ready to Escape?</h2>
+                <p class="text-gray-600 mb-8 text-lg font-light">Our concierge team is available to assist with custom itineraries and special requests.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="navigateTo('contact')" class="px-8 py-4 bg-navy-900 text-white uppercase tracking-widest text-sm hover:bg-navy-800 transition-colors">Contact Us</button>
+                    <a href="tel:+1234567890" class="px-8 py-4 border border-navy-900 text-navy-900 uppercase tracking-widest text-sm hover:bg-navy-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXCURSIONS PAGE -->
+    <section id="excursions" class="page-section pt-20">
+        <!-- Hero Banner -->
+        <div class="relative h-[60vh] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=80" alt="Excursions" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center text-white px-4">
+                <div>
+                    <span class="uppercase tracking-[0.4em] text-sm mb-4 block">Discover</span>
+                    <h1 class="serif text-5xl md:text-7xl font-light">Excursions & Experiences</h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <p class="text-gray-600 text-lg leading-relaxed">Curated adventures designed to immerse you in the local culture, natural beauty, and exclusive experiences available only to our guests.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Experience Card 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80" alt="Wine Tasting" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 text-gold-500 text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> 4 Hours
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Private Wine Tour</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Visit exclusive vineyards with a sommelier guide. Includes private tastings, cellar tours, and gourmet lunch pairings.</p>
+                        <button class="text-navy-900 uppercase tracking-widest text-xs font-semibold border-b border-navy-900 pb-1 hover:text-gold-500 hover:border-gold-500 transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" alt="Yacht Charter" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 text-gold-500 text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> Full Day
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Luxury Yacht Charter</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Sail the crystal waters aboard a private yacht. Includes crew, catering, snorkeling equipment, and champagne sunset viewing.</p>
+                        <button class="text-navy-900 uppercase tracking-widest text-xs font-semibold border-b border-navy-900 pb-1 hover:text-gold-500 hover:border-gold-500 transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80" alt="Spa Treatment" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 text-gold-500 text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> 2 Hours
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">In-Villa Spa Sanctuary</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Transform your villa into a private spa. Expert therapists provide massages, facials, and wellness treatments in your space.</p>
+                        <button class="text-navy-900 uppercase tracking-widest text-xs font-semibold border-b border-navy-900 pb-1 hover:text-gold-500 hover:border-gold-500 transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518182170546-0766bc6f9213?auto=format&fit=crop&w=800&q=80" alt="Cooking Class" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 text-gold-500 text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> 3 Hours
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Gourmet Cooking Class</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Learn regional culinary secrets from a master chef. Market tour included, followed by hands-on preparation of local specialties.</p>
+                        <button class="text-navy-900 uppercase tracking-widest text-xs font-semibold border-b border-navy-900 pb-1 hover:text-gold-500 hover:border-gold-500 transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 5 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Helicopter Tour" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 text-gold-500 text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> 1.5 Hours
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Scenic Helicopter Tour</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Breathtaking aerial views of the coastline and landmarks. Private charter with optional champagne landing at secluded locations.</p>
+                        <button class="text-navy-900 uppercase tracking-widest text-xs font-semibold border-b border-navy-900 pb-1 hover:text-gold-500 hover:border-gold-500 transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Experience Card 6 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80" alt="Cultural Tour" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 text-gold-500 text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> 5 Hours
+                        </div>
+                        <h3 class="serif text-2xl text-navy-900 mb-3">Heritage Cultural Tour</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Explore historic sites with a private historian. Includes access to restricted areas, artifact viewing, and traditional lunch.</p>
+                        <button class="text-navy-900 uppercase tracking-widest text-xs font-semibold border-b border-navy-900 pb-1 hover:text-gold-500 hover:border-gold-500 transition-colors">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-16 text-center bg-gray-50 p-12 rounded-lg">
+                <h3 class="serif text-3xl text-navy-900 mb-4">Book an Experience or Excursion</h3>
+                <p class="text-gray-600 mb-6 max-w-2xl mx-auto">All experiences can be added to your reservation or booked separately. Advance booking recommended for seasonal availability.</p>
+                <button onclick="navigateTo('contact')" class="px-8 py-4 bg-navy-900 text-white uppercase tracking-widest text-sm hover:bg-navy-800 transition-colors">Inquire Now</button>
+            </div>
+        </div>
+
+        <!-- Contact Prompt -->
+        <div class="bg-cream-50 py-16 border-t border-gray-200">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <p class="serif text-2xl text-navy-900 mb-6">Need help planning your perfect itinerary?</p>
+                <button onclick="navigateTo('contact')" class="text-gold-500 uppercase tracking-widest text-sm font-semibold border-b-2 border-gold-500 pb-1 hover:text-gold-600">Contact Our Concierge</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEDDINGS PAGE -->
+    <section id="weddings" class="page-section pt-20">
+        <!-- Hero Banner -->
+        <div class="relative h-[70vh] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80" alt="Weddings" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/30"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center text-white px-4">
+                <div>
+                    <span class="uppercase tracking-[0.4em] text-sm mb-4 block">Celebrate Love</span>
+                    <h1 class="serif text-5xl md:text-7xl font-light mb-6">Weddings & Vow Renewals</h1>
+                    <p class="text-xl font-light italic max-w-2xl mx-auto">Where moments become memories against the backdrop of paradise</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="max-w-5xl mx-auto px-4 py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Exclusive Venue</span>
+                    <h2 class="serif text-4xl text-navy-900 mt-4 mb-6">Your Private Celebration</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Exchange vows on our pristine beachfront or in the elegant gardens overlooking the ocean. Our villa provides an intimate, exclusive setting for ceremonies of up to 50 guests, ensuring privacy and personalized attention to every detail.
+                    </p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-500"></i>
+                            Dedicated wedding coordinator
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-500"></i>
+                            Custom floral design and décor
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-500"></i>
+                            Gourmet catering and wedding cake
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-500"></i>
+                            Bridal suite preparation room
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Wedding Setup" class="rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-cream-50 rounded-lg -z-10"></div>
+                    <div class="absolute -top-6 -right-6 w-48 h-48 border-2 border-gold-400 rounded-lg -z-10"></div>
+                </div>
+            </div>
+
+            <!-- Packages Preview -->
+            <div class="bg-gray-50 p-12 rounded-lg mb-20">
+                <h3 class="serif text-3xl text-navy-900 text-center mb-12">Wedding Collections</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-sm text-center hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="heart" class="w-8 h-8 text-gold-500"></i>
+                        </div>
+                        <h4 class="serif text-xl text-navy-900 mb-2">Intimate Elopement</h4>
+                        <p class="text-sm text-gray-600 mb-4">For 2-10 guests</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">Simple yet elegant ceremony with essential services and photography.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center transform -translate-y-4 border-2 border-gold-400">
+                        <div class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="crown" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="text-xs uppercase tracking-widest text-gold-500 font-semibold mb-2">Most Popular</div>
+                        <h4 class="serif text-xl text-navy-900 mb-2">Classic Celebration</h4>
+                        <p class="text-sm text-gray-600 mb-4">For up to 30 guests</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">Full-service planning, catering, floral design, and entertainment.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-sm text-center hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="stars" class="w-8 h-8 text-gold-500"></i>
+                        </div>
+                        <h4 class="serif text-xl text-navy-900 mb-2">Grand Affair</h4>
+                        <p class="text-sm text-gray-600 mb-4">For up to 50 guests</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">Multi-day celebration with welcome dinner, ceremony, and farewell brunch.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center">
+                <h3 class="serif text-3xl text-navy-900 mb-6">Begin Your Forever</h3>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Schedule a consultation with our wedding specialist to discuss your vision, available dates, and custom packages.</p>
+                <button onclick="navigateTo('contact')" class="px-10 py-4 bg-navy-900 text-white uppercase tracking-widest text-sm hover:bg-navy-800 transition-colors rounded-sm">Request Information</button>
+            </div>
+        </div>
+
+        <!-- Contact Prompt -->
+        <div class="bg-navy-900 text-white py-16">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <p class="serif text-2xl mb-6">Dreaming of a destination wedding?</p>
+                <button onclick="navigateTo('contact')" class="text-gold-400 uppercase tracking-widest text-sm font-semibold border-b-2 border-gold-400 pb-1 hover:text-gold-300">Contact Our Wedding Specialist</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK NOW PAGE -->
+    <section id="book" class="page-section pt-20 min-h-screen bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <div class="text-center mb-12">
+                <h1 class="serif text-5xl text-navy-900 mb-4">Reserve Your Stay</h1>
+                <p class="text-gray-600">Secure your preferred dates and begin your luxury experience</p>
+            </div>
+
+            <!-- Full Booking Engine Interface -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="bg-navy-900 text-white p-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="serif text-2xl">Availability Calendar</h2>
+                        <p class="text-sm text-gray-300 mt-1">Select your dates to view rates and book instantly</p>
+                    </div>
+                    <div class="flex gap-4 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-white rounded"></div>
+                            <span>Available</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-gray-400 rounded"></div>
+                            <span>Booked</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-gold-500 rounded"></div>
+                            <span>Selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8">
+                    <!-- Mock Calendar Interface -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Calendar Mock -->
+                        <div class="lg:col-span-2">
+                            <div class="flex justify-between items-center mb-6">
+                                <button class="p-2 hover:bg-gray-100 rounded"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                                <h3 class="serif text-xl text-navy-900">December 2024</h3>
+                                <button class="p-2 hover:bg-gray-100 rounded"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-2 text-center mb-2">
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Sun</div>
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Mon</div>
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Tue</div>
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Wed</div>
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Thu</div>
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Fri</div>
+                                <div class="text-xs uppercase tracking-wider text-gray-500 py-2">Sat</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-2" id="calendar-grid">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Booking Summary -->
+                        <div class="bg-gray-50 p-6 rounded-lg h-fit">
+                            <h3 class="serif text-xl text-navy-900 mb-6">Reservation Summary</h3>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Check-in</span>
+                                    <span class="font-semibold text-navy-900" id="checkin-display">Select date</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Check-out</span>
+                                    <span class="font-semibold text-navy-900" id="checkout-display">Select date</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Guests</span>
+                                    <select class="bg-transparent font-semibold text-navy-900 text-right focus:outline-none">
+                                        <option>2 Guests</option>
+                                        <option>4 Guests</option>
+                                        <option>6 Guests</option>
+                                    </select>
+                                </div>
+                                <div class="border-t border-gray-200 pt-4 flex justify-between text-sm">
+                                    <span class="text-gray-600">Nightly Rate</span>
+                                    <span class="font-semibold text-navy-900">$1,200</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Nights</span>
+                                    <span class="font-semibold text-navy-900" id="nights-count">0</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Taxes & Fees</span>
+                                    <span class="font-semibold text-navy-900">$240</span>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-gray-300 pt-4 flex justify-between items-center mb-6">
+                                <span class="text-navy-900 font-semibold">Total</span>
+                                <span class="serif text-2xl text-navy-900" id="total-price">$0</span>
+                            </div>
+
+                            <button onclick="processBooking()" class="w-full py-4 bg-gold-500 text-white uppercase tracking-widest text-sm hover:bg-gold-600 transition-colors rounded mb-4">
+                                Proceed to Payment
+                            </button>
+                            <p class="text-xs text-gray-500 text-center">Secure SSL Encryption. Free cancellation within 48 hours.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="bg-gray-50 p-6 border-t border-gray-200 flex justify-center gap-8 flex-wrap">
+                    <div class="flex items-center gap-2 text-gray-500 text-sm">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <span>Secure Booking</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500 text-sm">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        <span>Free Cancellation</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500 text-sm">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                        <span>Best Price Guarantee</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Plugins Note -->
+            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h4 class="font-semibold text-blue-900 mb-2 flex items-center gap-2">
+                    <i data-lucide="info" class="w-5 h-5"></i>
+                    WordPress Plugin Recommendation
+                </h4>
+                <p class="text-sm text-blue-800 mb-3">For this booking functionality, we recommend integrating one of the following robust solutions:</p>
+                <ul class="list-disc list-inside text-sm text-blue-700 space-y-1 ml-2">
+                    <li><strong>Amelia Booking:</strong> Enterprise-grade with payment processing and calendar sync</li>
+                    <li><strong>WooCommerce Bookings:</strong> Best for properties already using WooCommerce</li>
+                    <li><strong>Simply Schedule Appointments:</strong> Lightweight and user-friendly interface</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section pt-20">
+        <div class="relative h-[50vh] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=2000&q=80" alt="Contact" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-navy-900/60"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center text-white px-4">
+                <div>
+                    <h1 class="serif text-5xl md:text-6xl font-light mb-4">Contact Us</h1>
+                    <p class="text-lg font-light">We look forward to welcoming you</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div>
+                    <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Get in Touch</span>
+                    <h2 class="serif text-4xl text-navy-900 mt-4 mb-8">Send Us a Message</h2>
+                    
+                    <form id="contact-form" class="space-y-6" onsubmit="handleContactSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">First Name *</label>
+                                <input type="text" required class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-gray-50">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Last Name *</label>
+                                <input type="text" required class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-gray-50">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Email Address *</label>
+                            <input type="email" required class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-gray-50">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Phone Number</label>
+                            <input type="tel" class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-gray-50">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Subject</label>
+                            <select class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-gray-50">
+                                <option>General Inquiry</option>
+                                <option>Booking Question</option>
+                                <option>Wedding Information</option>
+                                <option>Experience Booking</option>
+                                <option>Special Requests</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Message *</label>
+                            <textarea rows="5" required class="w-full p-3 border border-gray-200 rounded focus:outline-none focus:border-gold-400 transition-colors bg-gray-50 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="px-8 py-4 bg-navy-900 text-white uppercase tracking-widest text-sm hover:bg-navy-800 transition-colors w-full md:w-auto">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info & Map -->
+                <div class="space-y-12">
+                    <div>
+                        <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Direct Contact</span>
+                        <h2 class="serif text-4xl text-navy-900 mt-4 mb-8">Reach Us Directly</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-gold-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-navy-900 mb-1">Location</h4>
+                                    <p class="text-gray-600 text-sm leading-relaxed">123 Coastal Luxury Drive<br/>Paradise Bay, Caribbean 00000</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5 text-gold-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-navy-900 mb-1">Phone</h4>
+                                    <p class="text-gray-600 text-sm">+1 (555) 123-4567</p>
+                                    <p class="text-xs text-gray-400 mt-1">Available 9AM - 8PM EST</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5 text-gold-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-navy-900 mb-1">Email</h4>
+                                    <p class="text-gray-600 text-sm">reservations@elegantescapes.com</p>
+                                    <p class="text-xs text-gray-400 mt-1">Response within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="h-80 bg-gray-200 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1000&q=80" alt="Map Location" class="w-full h-full object-cover opacity-50">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-white p-6 rounded-lg shadow-xl text-center">
+                                <i data-lucide="map-pin" class="w-8 h-8 text-gold-500 mx-auto mb-2"></i>
+                                <p class="font-semibold text-navy-900">Elegant Escapes Villa</p>
+                                <p class="text-sm text-gray-600">Paradise Bay</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-white py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="serif text-2xl font-semibold tracking-wider mb-4">ELEGANT ESCAPES</div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+                        Curating exceptional luxury villa experiences with uncompromising attention to detail, privacy, and personalized service.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="uppercase tracking-widest text-xs font-semibold mb-6 text-gold-400">Explore</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('excursions')" class="hover:text-white transition-colors">Experiences</button></li>
+                        <li><button onclick="navigateTo('weddings')" class="hover:text-white transition-colors">Weddings</button></li>
+                        <li><button onclick="navigateTo('book')" class="hover:text-white transition-colors">Book Now</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase tracking-widest text-xs font-semibold mb-6 text-gold-400">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>+1 (555) 123-4567</li>
+                        <li>reservations@elegantescapes.com</li>
+                        <li>123 Coastal Luxury Drive</li>
+                        <li>Paradise Bay, Caribbean</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Elegant Escapes. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white hover:text-gold-400 transition-colors" onclick="closeLightbox()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Navigation functionality
+        function navigateTo(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Color Palette Switching
+        function setPalette(palette) {
+            const body = document.getElementById('body');
+            const logoText = document.getElementById('logo-text');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if (palette === 'navy') {
+                // Apply Navy & Gold
+                body.classList.remove('palette-sage');
+                body.classList.add('palette-navy');
+                
+                // Update CSS variables or classes as needed
+                document.documentElement.style.setProperty('--primary-color', '#1e3a5f');
+                document.documentElement.style.setProperty('--accent-color', '#d4af37');
+                
+                // Update logo color
+                logoText.classList.remove('text-sage-900');
+                logoText.classList.add('text-navy-900');
+                
+                // Update all navy-900 text references to use correct color
+                document.querySelectorAll('.text-navy-900').forEach(el => {
+                    el.style.color = '#0f172a';
+                });
+                
+                document.querySelectorAll('.bg-navy-900').forEach(el => {
+                    el.style.backgroundColor = '#0f172a';
+                });
+                
+            } else if (palette === 'sage') {
+                // Apply Sage & Ivory
+                body.classList.remove('palette-navy');
+                body.classList.add('palette-sage');
+                
+                document.documentElement.style.setProperty('--primary-color', '#5c6b57');
+                document.documentElement.style.setProperty('--accent-color', '#5c6b57');
+                
+                // Update logo color
+                logoText.classList.remove('text-navy-900');
+                logoText.classList.add('text-sage-900');
+                
+                // Update colors
+                document.querySelectorAll('.text-navy-900').forEach(el => {
+                    el.style.color = '#3d4a38';
+                });
+                
+                document.querySelectorAll('.bg-navy-900').forEach(el => {
+                    el.style.backgroundColor = '#3d4a38';
+                });
+            }
+            
+            // Save preference
+            localStorage.setItem('preferredPalette', palette);
+        }
+
+        // Check for saved preference
+        window.onload = function() {
+            const savedPalette = localStorage.getItem('preferredPalette');
+            if (savedPalette) {
+                setPalette(savedPalette);
+            }
+            
+            // Initialize calendar
+            generateCalendar();
+        };
+
+        // Testimonial rotation
+        const testimonials = [
+            {
+                text: "An absolutely magical experience. The attention to detail, from the welcome champagne to the perfectly curated excursions, made our anniversary unforgettable.",
+                author: "Sarah & Michael Chen",
+                location: "New York, NY",
+                initial: "S"
+            },
+            {
+                text: "We hosted our intimate wedding here and it exceeded every expectation. The staff treated us like family and the setting was beyond romantic.",
+                author: "Emma & James Wilson",
+                location: "London, UK",
+                initial: "E"
+            },
+            {
+                text: "The perfect blend of luxury and comfort. Waking up to that view every morning was surreal. Already planning our return visit.",
+                author: "David Thompson",
+                location: "Toronto, Canada",
+                initial: "D"
+            }
+        ];
+
+        let currentTestimonial = 0;
+
+        function rotateTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            const t = testimonials[currentTestimonial];
+            const container = document.getElementById('testimonial-container');
+            
+            container.innerHTML = `
+                <div class="testimonial-slide active">
+                    <p class="serif text-2xl md:text-4xl font-light italic mb-8 leading-relaxed">"${t.text}"</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-600 flex items-center justify-center text-gold-400 font-serif text-xl">${t.initial}</div>
+                        <div class="text-left">
+                            <p class="font-semibold tracking-wide">${t.author}</p>
+                            <p class="text-sm text-gray-400 uppercase tracking-wider">${t.location}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Calendar Generation for Booking Page
+        function generateCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const daysInMonth = 31;
+            const startDay = 0; // Sunday
+            
+            let html = '';
+            
+            // Empty cells for days before start
+            for (let i = 0; i < startDay; i++) {
+                html += `<div></div>`;
+            }
+            
+            // Days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isBooked = [5, 6, 7, 8, 9, 15, 16, 17, 25, 26, 27].includes(day);
+                const isSelected = day === 20 || day === 25;
+                
+                let classes = "h-10 flex items-center justify-center rounded cursor-pointer text-sm transition-colors ";
+                
+                if (isBooked) {
+                    classes += "bg-gray-200 text-gray-400 cursor-not-allowed";
+                } else if (isSelected) {
+                    classes += "bg-gold-500 text-white font-semibold";
+                } else {
+                    classes += "bg-white hover:bg-gold-100 text-gray-700 border border-gray-100";
+                }
+                
+                html += `<div class="${classes}" onclick="${isBooked ? '' : `selectDate(${day})`}">${day}</div>`;
+            }
+            
+            grid.innerHTML = html;
+        }
+
+        let selectedDates = { checkin: null, checkout: null };
+
+        function selectDate(day) {
+            if (!selectedDates.checkin || (selectedDates.checkin && selectedDates.checkout)) {
+                selectedDates = { checkin: day, checkout: null };
+                document.getElementById('checkin-display').textContent = `Dec ${day}, 2024`;
+                document.getElementById('checkout-display').textContent = 'Select date';
+                document.getElementById('nights-count').textContent = '0';
+                document.getElementById('total-price').textContent = '$0';
+            } else {
+                if (day > selectedDates.checkin) {
+                    selectedDates.checkout = day;
+                    document.getElementById('checkout-display').textContent = `Dec ${day}, 2024`;
+                    const nights = day - selectedDates.checkin;
+                    document.getElementById('nights-count').textContent = nights;
+                    document.getElementById('total-price').textContent = `$${(nights * 1200 + 240).toLocaleString()}`;
+                } else {
+                    selectedDates = { checkin: day, checkout: null };
+                    document.getElementById('checkin-display').textContent = `Dec ${day}, 2024`;
+                }
+            }
+        }
+
+        function processBooking() {
+            if (!selectedDates.checkin || !selectedDates.checkout) {
+                alert('Please select both check-in and check-out dates');
+                return;
+            }
+            alert('In WordPress, this would connect to your payment processor (Stripe/PayPal) via your chosen booking plugin.');
+        }
+
+        // Contact Form Handler
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message. In the WordPress implementation, this would use Contact Form 7 or WPForms to send to your inbox.');
+            e.target.reset();
+        }
+
+        // Lightbox functionality
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80",
+            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
+            "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80"
+        ];
+
+        function openLightbox(index) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = galleryImages[index];
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
